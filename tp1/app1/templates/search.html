@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search</title>
+</head>
+
+<body>
+
+    <form action="" method="GET">
+        <label for="">Entrez le nom du produit</label>
+        <input type="text" name="search" id="">
+        <button type="submit"> démarrer la recherche</button>
+
+    </form>
+
+    <h4> resultat de recherche : </h4>
+    <ul>
+        {% for product in products %}
+        <li> Nom du produit: {{ product.name }},
+            son prix: {{ product.price }} Da. </li>
+        {% endfor %}
+    </ul>
+    
+</body>
+
+</html>
