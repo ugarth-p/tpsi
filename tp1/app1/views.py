@@ -8,9 +8,14 @@ def afficher_produits(request):
     return render(request,"index.html",{"products":produits})
 
 def rechercher_produits(request):
-    if request.method == "GET":
-        query=request.GET.get('search')
-        if query:
-            produits=Product.objects.filter(name__contains=query)
-            return render(request,'search.html', {'products': produits })
-        return render(request,'search.html')
+    query = request.GET.get('search', '')
+    produits = Product.objects.filter(name__icontains=query) if query else Product.objects.none()
+    niveau = 1
+
+    if query and not produits:
+        produits = Product.objects.filter(ing__ing_name__icontains=query).distinct()
+        niveau = 2
+
+    return render(request, 'search.html', {
+        'query': query, 'products': produits, 'niveau': niveau
+    })

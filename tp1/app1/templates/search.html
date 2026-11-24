@@ -18,12 +18,21 @@
 
     <h4> resultat de recherche : </h4>
     <ul>
-        {% for product in products %}
-        <li> Nom du produit: {{ product.name }},
-            son prix: {{ product.price }} Da. </li>
-        {% endfor %}
+        {% if query %}
+        {% if niveau == 2 %}
+        <p>Aucun produit trouvé pour « {{ query }} » lors de la recherche de niveau 1.</p>
+        {% endif %}
+
+        <ul>
+            {% for product in products %}
+            <li>Nom : {{ product.name }}, prix : {{ product.price }} Da.</li>
+            {% empty %}
+            <li>Aucun produit trouvé (ni par nom, ni par ingrédient).</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
     </ul>
-    
+
 </body>
 
 </html>
