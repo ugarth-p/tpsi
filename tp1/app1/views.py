@@ -1,5 +1,8 @@
+from urllib.request import Request
+
 from django.shortcuts import render
 from .models import *
+from .forms import *
 
 # Create your views here.
 
@@ -20,9 +23,18 @@ def rechercher_produits(request):
         'query': query, 'products': produits, 'niveau': niveau
     })
     
-def commander (request):
-    if request.Method == 'POST' :
+def Commande_prd (request):
+    if request.method == 'POST' :
+
         form = CommandeForm (Request.Post)
+        
         if form.is_valide():
             form.Save()
-    
+            form = CommandeForm() #créer une instance de formulaire vierge
+            mssg ="commande envoyée, vous pouvez saisir une autre"
+            return render(request,"commande.html",{"form":form,"message":mssg})
+    else:
+
+        form = CommandeForm() #créer une instance de formulaire vierge
+        mssg ="veuillez remplir tous les champs!"
+        return render(request,"commande.html",{"form":form,"message":mssg})
