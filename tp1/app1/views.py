@@ -19,3 +19,10 @@ def rechercher_produits(request):
     return render(request, 'search.html', {
         'query': query, 'products': produits, 'niveau': niveau
     })
+    
+def commander (request):
+    if request.Method == 'POST' :
+        form = CommandeForm (Request.Post)
+        if form.is_valide():
+            form.Save()
+    
