@@ -1,6 +1,5 @@
 from urllib.request import Request
-
-from django.shortcuts import render
+from django.shortcuts import render,redirect
 from .models import *
 from .forms import *
 
@@ -38,7 +37,6 @@ def Commande_prd (request):
         form = CommandeForm() #créer une instance de formulaire vierge
         mssg ="veuillez remplir tous les champs!"
         return render(request,"commande.html",{"form":form,"message":mssg})
-
 
 def afficher_cmd (request):
         cmds=Commande.objects.all()
