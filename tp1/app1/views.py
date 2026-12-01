@@ -26,10 +26,10 @@ def rechercher_produits(request):
 def Commande_prd (request):
     if request.method == 'POST' :
 
-        form = CommandeForm (Request.Post)
+        form = CommandeForm (request.POST)
         
-        if form.is_valide():
-            form.Save()
+        if form.is_valid():
+            form.save()
             form = CommandeForm() #créer une instance de formulaire vierge
             mssg ="commande envoyée, vous pouvez saisir une autre"
             return render(request,"commande.html",{"form":form,"message":mssg})
@@ -38,3 +38,20 @@ def Commande_prd (request):
         form = CommandeForm() #créer une instance de formulaire vierge
         mssg ="veuillez remplir tous les champs!"
         return render(request,"commande.html",{"form":form,"message":mssg})
+
+
+def afficher_cmd (request):
+        cmds=Commande.objects.all()
+        return render(request,"CmdList.html",{"commandes":cmds})
+
+def edit_cmd (request,pk ):
+    cmd=Commande.objects.get(id=pk)
+    if request.method == 'POST':
+        form =CommandeForm(request.POST, instance=cmd)
+        if form.is_valid():
+            form.save()
+            return redirect("CmdList") # Redirect to the CmdList URL.
+    else:
+        form=CommandeForm(instance=cmd) # Display a pre-filled form
+    return render(request,'CmdEdit.html',{"form":form})
+    
