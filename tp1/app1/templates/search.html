@@ -1,9 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 
+{% load static %}
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}"> <!-- enabling bootstrap css stuff -->
     <title>Search</title>
 </head>
 
@@ -20,19 +23,22 @@
     <ul>
         {% if query %}
         {% if niveau == 2 %}
-        <p>Aucun produit trouvé pour « {{ query }} » lors de la recherche de niveau 1.</p>
+        <div class="alert alert-primary">
+            Aucun produit trouvé pour « {{ query }} » lors de la recherche de niveau 1.
+        </div>
         {% endif %}
 
-        <ul>
+        <ul class="list-group">
             {% for product in products %}
-            <li>Nom : {{ product.name }}, prix : {{ product.price }} Da.</li>
+            <li class="list-group-item list-group-item-primary">Nom : {{ product.name }}, prix : {{ product.price }} Da.</li>
             {% empty %}
-            <li>Aucun produit trouvé (ni par nom, ni par ingrédient).</li>
+            <li class="list-group-item list-group-item-primary">Aucun produit trouvé (ni par nom, ni par ingrédient).</li>
             {% endfor %}
         </ul>
         {% endif %}
     </ul>
 
+    <script src="{% static 'js/bootstrap.bundle.min.js' %}"> </script> <!--link bootstrap js stuff -->
 </body>
 
 </html>
