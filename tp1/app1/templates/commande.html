@@ -1,24 +1,29 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>
-        <command>
-    </title>
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+    <title>command</title>
 </head>
 
-<body>
+<body class="container mt-4">
 
     <h4> Formulaire pour passer des commandes:</h4>
-    <form method="POST">
+
+    <form class="form-field" method="POST">
+       
         {% csrf_token %} <!--un jeton pour se protéger contre les attaques csrf -->
         {{ form.as_p }}
-        <input type="submit" value="Valider">
+        <input type="text" name="search" id="search" class="form-control">
+
     </form>
     <p> {{message}} </p>
 
+
+    <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
 </body>
 
 </html>
